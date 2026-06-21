@@ -3,7 +3,8 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import { Calendar, School, Gift, Heart, GraduationCap } from 'lucide-react';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const IMAGE_BASE_URL = API_BASE_URL.replace('/api', '');
 
 const defaultMemories = [
   {
@@ -116,7 +117,7 @@ const Timeline = () => {
               const isEven = index % 2 === 0;
               // Build absolute image path
               const imageUrl = memory.imageUrl && memory.imageUrl.startsWith('/uploads')
-                ? `http://localhost:5000${memory.imageUrl}`
+                ? `${IMAGE_BASE_URL}${memory.imageUrl}`
                 : memory.imageUrl;
 
               return (

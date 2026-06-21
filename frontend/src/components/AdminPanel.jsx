@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Settings, X, Plus, Trash2, Edit2, Image, Calendar, Upload, Check } from 'lucide-react';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const IMAGE_BASE_URL = API_BASE_URL.replace('/api', '');
 
 const AdminPanel = ({ onRefreshData }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -346,7 +347,7 @@ const AdminPanel = ({ onRefreshData }) => {
                             <div key={mem._id} className="p-3 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] rounded-xl flex items-center justify-between gap-4">
                               <div className="overflow-hidden w-12 h-12 rounded-lg bg-slate-900 flex-shrink-0">
                                 <img
-                                  src={mem.imageUrl.startsWith('/uploads') ? `http://localhost:5000${mem.imageUrl}` : mem.imageUrl}
+                                  src={mem.imageUrl.startsWith('/uploads') ? `${IMAGE_BASE_URL}${mem.imageUrl}` : mem.imageUrl}
                                   alt={mem.title}
                                   className="w-full h-full object-cover"
                                   onError={(e) => { e.target.style.display = 'none'; }}
@@ -423,7 +424,7 @@ const AdminPanel = ({ onRefreshData }) => {
                           {photos.map((photo) => (
                             <div key={photo._id} className="relative aspect-square rounded-xl overflow-hidden group border border-[rgba(255,255,255,0.05)]">
                               <img
-                                src={photo.url.startsWith('/uploads') ? `http://localhost:5000${photo.url}` : photo.url}
+                                src={photo.url.startsWith('/uploads') ? `${IMAGE_BASE_URL}${photo.url}` : photo.url}
                                 alt="Gallery item"
                                 className="w-full h-full object-cover"
                               />
@@ -511,7 +512,7 @@ const AdminPanel = ({ onRefreshData }) => {
                             secretPhotos.map((ph) => (
                               <div key={ph._id} className="relative aspect-square rounded-xl overflow-hidden group border border-[#F3A712]">
                                 <img
-                                  src={ph.url.startsWith('/uploads') ? `http://localhost:5000${ph.url}` : ph.url}
+                                  src={ph.url.startsWith('/uploads') ? `${IMAGE_BASE_URL}${ph.url}` : ph.url}
                                   alt="Surprise image"
                                   className="w-full h-full object-cover"
                                 />

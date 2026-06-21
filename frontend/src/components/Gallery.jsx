@@ -3,7 +3,8 @@ import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const IMAGE_BASE_URL = API_BASE_URL.replace('/api', '');
 
 const defaultPhotos = [
   { _id: 'ph-1', url: '/uploads/my_birthday.jpg', caption: 'Selfie with Papa ❤️' },
@@ -102,7 +103,7 @@ const Gallery = () => {
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
           {photos.map((photo, idx) => {
             const imageUrl = photo.url.startsWith('/uploads')
-              ? `http://localhost:5000${photo.url}`
+              ? `${IMAGE_BASE_URL}${photo.url}`
               : photo.url;
 
             return (
@@ -188,7 +189,7 @@ const Gallery = () => {
               <img
                 src={
                   photos[activeIdx].url.startsWith('/uploads')
-                    ? `http://localhost:5000${photos[activeIdx].url}`
+                    ? `${IMAGE_BASE_URL}${photos[activeIdx].url}`
                     : photos[activeIdx].url
                 }
                 alt={photos[activeIdx].caption || 'Lightbox View'}

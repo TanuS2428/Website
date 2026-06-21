@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, Unlock, Eye, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const IMAGE_BASE_URL = API_BASE_URL.replace('/api', '');
 
 const Surprise = () => {
   const [password, setPassword] = useState('');
@@ -60,12 +61,12 @@ const Surprise = () => {
         if (response.data.photos && response.data.photos.length > 0) {
           const secretPhoto = response.data.photos[0];
           const fullUrl = secretPhoto.url.startsWith('/uploads')
-            ? `http://localhost:5000${secretPhoto.url}`
+            ? `${IMAGE_BASE_URL}${secretPhoto.url}`
             : secretPhoto.url;
           setSecretImageUrl(fullUrl);
         } else {
           // If database is connected but no secret photo was seeded, use default path
-          setSecretImageUrl('http://localhost:5000/uploads/secret_surprise.jpg');
+          setSecretImageUrl(`${IMAGE_BASE_URL}/uploads/secret_surprise.jpg`);
         }
         startSurpriseFlow();
       } else {
